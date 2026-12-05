@@ -1,7 +1,7 @@
 {
   "config": "configs/ishiyama_r100.toml",
   "config_sha256": "eb3515297f99a02618289828d3839946d40b79f5016cdc36519cd5bcb1225e68",
-  "git": "2e58dc5",
+  "git": "f6f8e36",
   "intervals": 120,
   "thermal_model": "Adiabatic",
   "rows": [
@@ -856,7 +856,20 @@
     {
       "ratio": 16.0,
       "jumps": 30,
-      "status": "error: inner restriction infeasible from the relaxed solution"
+      "status": "ok",
+      "apex_bound_m": 0.41238490072864015,
+      "apex_m": 0.4123849007242563,
+      "relative_gap": 1.0630424701136586e-11,
+      "rise_from_crouch_m": 0.17025172582704842,
+      "push_copper_j": 2.297284628316277,
+      "crouch_copper_j": 0.0802721475299915,
+      "heat_budget_use": 0.059794401385083844,
+      "energy_budget_use": 0.0012287690126475486,
+      "voltage_use": 0.9992448524625137,
+      "current_use": 0.4783139862022822,
+      "speed_use": 0.9999999998608379,
+      "push_time_s": 0.06808901684434555,
+      "period_s": 2.355874904760036
     },
     {
       "ratio": 16.0,
@@ -1095,7 +1108,20 @@
     {
       "ratio": 25.0,
       "jumps": 300,
-      "status": "error: inner restriction infeasible from the relaxed solution"
+      "status": "ok",
+      "apex_bound_m": 0.3524449992410241,
+      "apex_m": 0.3524449992179868,
+      "relative_gap": 6.536438268862585e-11,
+      "rise_from_crouch_m": 0.11031182432077888,
+      "push_copper_j": 1.1876509332107759,
+      "crouch_copper_j": 0.033865039621603435,
+      "heat_budget_use": 0.3112182733424637,
+      "energy_budget_use": 0.010982190792331363,
+      "voltage_use": 0.9940933576773554,
+      "current_use": 0.3213721322864513,
+      "speed_use": 0.9999999996830548,
+      "push_time_s": 0.10086895175997654,
+      "period_s": 2.2850519199932737
     },
     {
       "ratio": 25.0,
@@ -1190,7 +1216,20 @@
     {
       "ratio": 30.0,
       "jumps": 300,
-      "status": "error: inner restriction infeasible from the relaxed solution"
+      "status": "ok",
+      "apex_bound_m": 0.3397386786452257,
+      "apex_m": 0.33973867864309043,
+      "relative_gap": 6.285101101204836e-12,
+      "rise_from_crouch_m": 0.09760550374588253,
+      "push_copper_j": 1.0729790959222443,
+      "crouch_copper_j": 0.024105629511610147,
+      "heat_budget_use": 0.2804518347915796,
+      "energy_budget_use": 0.010762010270445028,
+      "voltage_use": 0.9934143428903033,
+      "current_use": 0.27197061178897075,
+      "speed_use": 0.9999999997131341,
+      "push_time_s": 0.11295817709750836,
+      "period_s": 2.2664439839632062
     },
     {
       "ratio": 30.0,
