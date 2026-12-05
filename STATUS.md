@@ -2,11 +2,13 @@
 
 | Gate | State | Evidence |
 |---|---|---|
-| Reduced model | pass | `tests/test_model.py`: rail and link lengths, power balance d(T+V)/dt = τ ṡ to 1e-4 |
-| Certificate | pass | `tests/test_ocp.py`: gap brackets an exactly verified push for 3 objectives; gap ≈ 0 when voltage is slack; infeasible body reported |
-| Thermal count | software pass, inputs missing | `tests/test_thermal.py` closed-form single-node check. R100 two-node values not yet measured |
-| Single design R100 N=16 | done | `results/r100_n16_K60`, `results/r100_n16_K120` (grid change ≤ 0.1%) |
-| Design sweep | not started | needs the large-test gate (AGENTS.md) |
+| Reduced model | pass | `tests/test_model.py`: power balance for the rotary and the CAD linear leg; pin distance matches all.STEP (157.4 mm) |
+| Certificate | pass | `tests/test_ocp.py`: verified push inside the bound; heat budget binds; gap ≈ 0 when voltage is slack; linear actuator certified (synthetic motor) |
+| Cycle and count | pass | `tests/test_cycle.py`: slow crouch = static hold; adiabatic and two-node budgets; more jumps lower the apex |
+| R100 version sweep | done | `results/ishiyama_r100_sweep_K120` (78 cases, max gap 1.3e-3, 3 numerical errors in the speed-limited region), grid check `_K60`, `ishiyama_r100_grid_K120` |
+| Linear motor version | blocked | motor constants not supplied (PLAN open decision 2) |
+| Two-node thermal | blocked | R100 measurement of 2026-12-06 not yet entered; adiabatic copper used |
 
-Next bounded task: enter the measured R100 two-node values into `[thermal]`, rerun N=16, then a sweep over N (gate first).
-Open blockers: PLAN.md open decisions 1–3.
+`results/r100_n16_K60`, `_K120` are from commit 3a7eb8f (old objective, 4-link masses) and are kept for history.
+
+Next bounded task: enter the measured R100 two-node values and the linear motor constants, rerun both versions with the same counts.
