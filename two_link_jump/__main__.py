@@ -67,6 +67,9 @@ def main() -> None:
         except Infeasible as e:
             rows.append({**row, "status": f"infeasible: {e}"})
             continue
+        except RuntimeError as e:  # numerical failure: reported, never counted as a design result
+            rows.append({**row, "status": f"error: {e}"})
+            continue
         p = r.certificate.push
         rows.append({**row, "status": "ok", "apex_bound_m": r.certificate.bound, "apex_m": r.certificate.achieved,
                      "relative_gap": r.certificate.gap, "rise_from_crouch_m": p["apex_rise_from_crouch_m"],
