@@ -1,7 +1,7 @@
 {
   "config": "configs/r100_n16.toml",
   "config_sha256": "10ba13fc404371a5d4b6aecaab65f5255e2ba7dc1ecfdca11cfe4af8db887101",
-  "git": null,
+  "git": "dfd264e",
   "intervals": 60,
   "crouch_com_m": 0.5234730676656524,
   "certificates": {
