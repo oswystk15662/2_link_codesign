@@ -1,0 +1,75 @@
+{
+  "config": "configs/r100_n16.toml",
+  "config_sha256": "10ba13fc404371a5d4b6aecaab65f5255e2ba7dc1ecfdca11cfe4af8db887101",
+  "git": null,
+  "intervals": 60,
+  "crouch_com_m": 0.5234730676656524,
+  "certificates": {
+    "height": {
+      "bound": 0.8312864847465493,
+      "achieved": 0.8303254058065511,
+      "relative_gap": 0.0011574726405783448,
+      "push": {
+        "feasible": true,
+        "violations": [],
+        "knee_torque_min_nm": 12.188044868912066,
+        "current_use": 0.7392004747242544,
+        "voltage_use": 0.9999999998594332,
+        "speed_use": 0.9377333325758943,
+        "ground_accel_min_m_s2": 8.054865396900368e-08,
+        "apex_m": 0.8303254058065511,
+        "apex_rise_from_crouch_m": 0.30685233814089874,
+        "takeoff_com_speed_m_s": 1.3093409534332159,
+        "push_time_s": 0.20327560008539158,
+        "copper_j": 15.344752251963161,
+        "battery_j": 65.6666909779355,
+        "peak_current_a": 76.87684937132246
+      }
+    },
+    "copper": {
+      "bound": 7.244547094590118,
+      "achieved": 7.2447637055885385,
+      "relative_gap": 2.9898973551566543e-05,
+      "push": {
+        "feasible": true,
+        "violations": [],
+        "knee_torque_min_nm": 4.590054144449924,
+        "current_use": 0.2662722114433643,
+        "voltage_use": 0.26431365413440105,
+        "speed_use": 0.2669443114731923,
+        "ground_accel_min_m_s2": 7.1423487957379646,
+        "apex_m": 0.7500000011626647,
+        "apex_rise_from_crouch_m": 0.22652693349701236,
+        "takeoff_com_speed_m_s": 0.3727297592565794,
+        "push_time_s": 0.4337620874949331,
+        "copper_j": 7.2447637055885385,
+        "battery_j": 30.64919699808827,
+        "peak_current_a": 27.69230999010989
+      }
+    },
+    "battery": {
+      "bound": 30.647022620696543,
+      "achieved": 30.648817545549566,
+      "relative_gap": 5.8564244782211574e-05,
+      "push": {
+        "feasible": true,
+        "violations": [],
+        "knee_torque_min_nm": 4.591053133426826,
+        "current_use": 0.2663133404207891,
+        "voltage_use": 0.2643161441190606,
+        "speed_use": 0.26694429076905485,
+        "ground_accel_min_m_s2": 7.143783579338083,
+        "apex_m": 0.750000000063902,
+        "apex_rise_from_crouch_m": 0.22652693239824961,
+        "takeoff_com_speed_m_s": 0.37272973034774765,
+        "push_time_s": 0.4337617306422013,
+        "copper_j": 7.2443846936017655,
+        "battery_j": 30.648817545549566,
+        "peak_current_a": 27.696587403762067
+      }
+    }
+  },
+  "battery_jumps": 20860,
+  "battery_jumps_upper_bound": 20862,
+  "thermal_jumps": "not computed: [thermal] table absent (two-node R100 model not yet measured)"
+}
