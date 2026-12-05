@@ -196,7 +196,12 @@ def certify(c: Coefficients, d: Drive, heat_budget_j: float = math.inf, energy_b
         return best
 
     p.apex_floor.value = 0.0
-    best = improve(b_out, None)
+    best = None
+    # The tangent at the relaxed push can be infeasible (tiny b gives near-vertical tangents); slower starts are tried next.
+    for start in (b_out, np.maximum(b_out, 1e-2 * b_out.max()), 0.7 * b_out, 0.3 * b_out):
+        best = improve(start, None)
+        if best is not None:
+            break
     if best is None:
         raise RuntimeError("inner restriction infeasible from the relaxed solution")
     for _ in range(tighten_rounds):  # bound tightening among pushes that beat the incumbent
