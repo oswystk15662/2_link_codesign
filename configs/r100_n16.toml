@@ -16,24 +16,19 @@ takeoff_knee_rad = {value = 0.3, source = "assumed:clear of the straight-knee si
 [drive]
 ratio = {value = 16.0, source = "derived:two PLE060 stages at ratio 4 (catalog:neugart-ple060), as 4-link R100 i=16"}
 efficiency = {value = 0.9, source = "assumed:as 4-link; bound [0.8, 1.0]"}
-kt_nm_per_a = {value = 0.106, source = "catalog:cubemars-r100-kv90-page"}
-ke_v_s_per_rad = {value = 0.106103, source = "derived:Ke = 60 / (2 pi Kv), Kv = 90 rpm/V (catalog:cubemars-r100-kv90-page)"}
+kt = {value = 0.106, source = "catalog:cubemars-r100-kv90-page"}
+ke = {value = 0.106103, source = "derived:Ke = 60 / (2 pi Kv), Kv = 90 rpm/V (catalog:cubemars-r100-kv90-page)"}
 resistance_ohm = {value = 0.073, source = "measured:user 2026-10-30 line-to-line 60 mOhm at 1 kHz, scaled to 75 C (as 4-link)"}
 current_limit_a = {value = 104.0, source = "catalog:cubemars-r100-kv90-page peak_current_A"}
 bus_voltage_v = {value = 44.4, source = "derived:12S x 3.7 V, ideal bus (no sag; 4-link models 0.098 ohm sag)"}
-speed_limit_rad_s = {value = 397.94, source = "derived:3800 rpm from catalog:cubemars-r100-kv90-page"}
-rotor_inertia_kg_m2 = {value = 2.5054e-4, source = "assumed:4_link_codesign mechanical_candidates.yaml motor.rotor_inertia_kg_m2 (bounded provisional)"}
+speed_limit = {value = 397.94, source = "derived:3800 rpm from catalog:cubemars-r100-kv90-page"}
+rotor_inertia = {value = 2.5054e-4, source = "assumed:4_link_codesign mechanical_candidates.yaml motor.rotor_inertia_kg_m2 (bounded provisional)"}
 
 [task]
-target_apex_com_m = {value = 0.75, source = "assumed:example target for the energy objectives, below the N=16 maximum 0.830 m; to be fixed by the user"}
-cycle_period_s = {value = 2.0, source = "assumed:jump-to-jump period for the thermal count; bound [1, 5]"}
+crouch_time_s = {value = 2.0, source = "user:4-link quasi-static crouch 2 s (2026-09-21); next jump starts on return to the take-off posture (user 2026-12-06)"}
 allowed_winding_rise_k = {value = 20.0, source = "assumed:as 4-link 2026-10-30 copper rise budget"}
 usable_battery_j = {value = 639360.0, source = "derived:12S x 3.7 V x 5 Ah x 0.8 usable (4-link battery, assumed fraction)"}
 
-# Two-node thermal network of the R100. Fill in from the measurement; the run
-# reports no thermal count while this table is absent.
-# [thermal]
-# winding_j_per_k = {value = , source = "measured:..."}
-# housing_j_per_k = {value = , source = "measured:..."}
-# winding_housing_k_per_w = {value = , source = "measured:..."}
-# housing_ambient_k_per_w = {value = , source = "measured:..."}
+# Adiabatic copper until the two-node R100 network is measured.
+[thermal]
+copper_kg = {value = 0.15, source = "assumed:4-link R100 copper ~20% of the 0.731 kg motor; bound [0.10, 0.20]"}

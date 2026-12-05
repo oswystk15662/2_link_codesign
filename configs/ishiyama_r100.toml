@@ -1,0 +1,36 @@
+# Leg of C:\Users\oswys\Desktop\CADkei\kenkyu\ishiyama\all.STEP (SolidWorks 2026, 2026-12-05 18:56).
+# Masses = CAD volume x assumed density: PLA 1.24 g/cm3 for the parts in manu/*.STL (3D printed, solid;
+# bound 0.6-1.24 for infill), steel 7.85 for bearings/guide, Al 2.70 for hip_adapter, NdFeB rod 7.5.
+[leg]
+thigh_m = {value = 0.200, source = "derived:all.STEP hip_shaft axis (0,0) to knee bearing axis (-72.36,-186.45) mm"}
+shank_m = {value = 0.200, source = "derived:all.STEP knee axis to sigh foot-arc centre (67.2,-329.7) mm (arc radius 10 mm ignored)"}
+thigh_kg = {value = 0.6325, source = "derived:all.STEP thigh as in the linear version minus the pin-A bearings and spacers; bound [0.43, 0.68]"}
+shank_kg = {value = 0.1709, source = "derived:all.STEP sigh (PLA, material not in CAD; bound to 0.35 kg if aluminium) + pin-B 5-13, 3to5_2, hiro_zagane"}
+body_kg = {value = 0.79825, source = "derived:all.STEP hip parts 0.06725 kg + R100 0.731 kg (catalog:cubemars-r100 mass, as 4-link) on the slider; reducer mass not included"}
+thigh_com_from_hip = {value = 0.5088, source = "derived:all.STEP part centres along the thigh"}
+shank_com_from_knee = {value = 0.3538, source = "derived:all.STEP sigh centre 67.3 mm and pin B 100 mm from knee (2 mm lateral offset ignored)"}
+crouch_knee_rad = {value = 1.5, source = "assumed:inside the CAD stroke limit 1.56 rad (encoder plate meets the lower shaft collar at L = 128 mm); bound [1.2, 1.56]"}
+takeoff_knee_rad = {value = 0.7, source = "assumed:inside the CAD stroke limit 0.64 rad (coil top meets the upper shaft collar at L = 186 mm, collar position adjustable); bound [0.64, 1.0]"}
+
+# R100 version of the same leg (user 2026-12-06): linear motor parts removed, R100 on the hip
+# slider driving the knee through ratio N. Mass of the reducer and the knee transmission is not included.
+[drive]
+ratio = {value = 16.0, source = "assumed:4-link value; swept with --ratios"}
+efficiency = {value = 0.9, source = "assumed:as 4-link; bound [0.8, 1.0]"}
+kt = {value = 0.106, source = "catalog:cubemars-r100-kv90-page"}
+ke = {value = 0.106103, source = "derived:Ke = 60 / (2 pi Kv), Kv = 90 rpm/V (catalog:cubemars-r100-kv90-page)"}
+resistance_ohm = {value = 0.073, source = "measured:user 2026-10-30 line-to-line 60 mOhm at 1 kHz, scaled to 75 C (as 4-link)"}
+current_limit_a = {value = 104.0, source = "catalog:cubemars-r100-kv90-page peak_current_A"}
+bus_voltage_v = {value = 44.4, source = "derived:12S x 3.7 V, ideal bus (no sag)"}
+speed_limit = {value = 397.94, source = "derived:3800 rpm from catalog:cubemars-r100-kv90-page"}
+rotor_inertia = {value = 2.5054e-4, source = "assumed:4_link_codesign mechanical_candidates.yaml motor.rotor_inertia_kg_m2 (bounded provisional)"}
+
+[task]
+crouch_time_s = {value = 2.0, source = "user:4-link quasi-static crouch 2 s (2026-09-21); next jump starts on return to the take-off posture (user 2026-12-06)"}
+allowed_winding_rise_k = {value = 20.0, source = "user:2026-12-06 keep the 4-link 20 K budget for now"}
+usable_battery_j = {value = 639360.0, source = "assumed:4-link 12S 5 Ah pack x 0.8 usable"}
+
+# Adiabatic copper until the two-node network measured on 2026-12-06 is entered; replace this table
+# with winding_j_per_k, housing_j_per_k, winding_housing_k_per_w, housing_ambient_k_per_w.
+[thermal]
+copper_kg = {value = 0.15, source = "assumed:4-link R100 copper ~20% of the 0.731 kg motor; bound [0.10, 0.20]"}
