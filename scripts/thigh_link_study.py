@@ -38,7 +38,7 @@ TARGETS = (1.05, 1.25, 1.6, 2.5, 4.0)  # x R_min of the full plate
 def designs(link: dict, h: float, materials: list[str]):
     d = link["domain"]
     dom = Domain(np.array([d["hip_x"], d["hip_z"]]), np.array([d["knee_x"], d["knee_z"]]), d["plate_radius"], d["bore_radius"],
-                 np.array([d["seat_x"], d["seat_z"]]), d["seat_radius"], d["seat_inner"])
+                 np.array([d["seat_x"], d["seat_z"]]), d["seat_radius"], d["seat_inner"], d["bearing_land"], d["seat_flange"])
     ld = link["loads"]
     torque = ld["design_ratio"] * DRIVE.kt * DRIVE.current_limit_a * DRIVE.efficiency / 2  # per plate
     m, ms = mesh(dom, h), mesh(dom, h, stadium_only=True)

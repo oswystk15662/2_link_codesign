@@ -3,7 +3,8 @@
 Design domain (configs/thigh_link.toml, from all.STEP): the region the current thigh plates occupy
 (points within plate_radius of the hip-knee segment) together with the seat of the R100, which sits
 between the two plates at the thigh midpoint; the hip and knee bearing bores are holes. The domain is
-meshed with triangles of side ~h and every mesh edge is a candidate bar of in-plane width w_i in
+meshed with triangles of side ~h; bars in a land around the bores and in the seat flange are kept
+solid (the conversation's preserved region), every other mesh edge is a candidate bar of in-plane width w_i in
 [0, w_max_i] (w_max_i shares the adjacent triangles' area, so a full fill is the solid plate) through
 the plate thickness T. Mass, inertia, axial stiffness E T w / l, conduction k T w / l and face
 convection h w l are all linear in w, so
@@ -16,7 +17,7 @@ convection h w l are all linear in w, so
 is an SOCP (rotated cones). C_ref is the compliance of the current CAD plate (PLA, the stadium
 filled solid) in the same model under the same loads (scaled to the design knee torque).
 Thermal path: R100 back housing -> contact (h_contact over the seat) -> plate -> both faces to air
-(h_conv; the face under the housing only on one side). Buckling and fatigue are not checked; the
+(h_conv; one face only where the R100 covers the plate). Buckling and fatigue are not checked; the
 strength bound is a collapse bound for a ductile plate (aluminium), not first yield. The optimum
 is global for this ground structure only; compare two mesh sizes.
 """
@@ -41,6 +42,8 @@ class Domain:
     seat: np.ndarray  # R100 axis
     seat_radius: float  # back housing outer radius: contact disk
     seat_inner: float  # housing hub radius: no contact inside
+    bearing_land: float = 0.0  # solid ring kept around each bore (non-design)
+    seat_flange: float = 0.0  # solid ring kept inside the seat rim, where the housing bolts on (non-design)
 
     def _seg_dist(self, p):
         d = self.knee - self.hip
@@ -65,6 +68,8 @@ class Mesh:
     hip_ring: np.ndarray  # node indices on the hip bore
     knee_ring: np.ndarray
     seat_nodes: np.ndarray  # contact with the housing
+    preserve: np.ndarray  # bars kept at full width (bearing lands, seat flange)
+    covered: np.ndarray  # nodes under the R100 (hub included): their inner face does not see air
 
 
 def mesh(dom: Domain, h: float, stadium_only: bool = False) -> Mesh:
@@ -113,8 +118,13 @@ def mesh(dom: Domain, h: float, stadium_only: bool = False) -> Mesh:
     length = np.linalg.norm(pts[bars[:, 1]] - pts[bars[:, 0]], axis=1)
     ring = lambda c: np.where(np.abs(np.linalg.norm(pts - c, axis=1) - dom.bore_radius) < 1e-6)[0]
     r_seat = np.linalg.norm(pts - dom.seat, axis=1)
+    near = lambda c, r: np.linalg.norm(pts - c, axis=1) <= r + 1e-9
+    solid = near(dom.hip, dom.bore_radius + dom.bearing_land) | near(dom.knee, dom.bore_radius + dom.bearing_land)
+    if not stadium_only and dom.seat_flange > 0:
+        solid |= (r_seat <= dom.seat_radius + 1e-9) & (r_seat >= dom.seat_radius - dom.seat_flange)
     return Mesh(pts, bars, length, trib / length, ring(dom.hip), ring(dom.knee),
-                np.where((r_seat <= dom.seat_radius + 1e-9) & (r_seat >= dom.seat_inner))[0])
+                np.where((r_seat <= dom.seat_radius + 1e-9) & (r_seat >= dom.seat_inner))[0], solid[bars].all(1),
+                np.where(r_seat <= dom.seat_radius + 1e-9)[0])
 
 
 def _equilibrium(m: Mesh, fixed: np.ndarray):
@@ -185,6 +195,8 @@ class PlateProblem:
         nb = len(m.bars)
         self.x = cp.Variable(nb)
         cons = [self.x >= 0, self.x <= 1]
+        if m.preserve.any():
+            cons.append(self.x[np.where(m.preserve)[0]] == 1)
         flex = m.length / (mat.young * mat.thickness * m.w_max)
         for f, c in zip(loads, c_max):
             fs = np.linalg.norm(f)
@@ -211,7 +223,7 @@ class PlateProblem:
         half = sp.csr_matrix((np.r_[m.length, m.length] / 2, (np.r_[m.bars[:, 0], m.bars[:, 1]], np.r_[np.arange(nb), np.arange(nb)])), shape=(n, nb))
         area = half @ w  # plate face area attributed to each node
         faces = np.full(n, 2.0)
-        faces[m.seat_nodes] = 1.0  # the face under the housing does not see air
+        faces[m.covered] = 1.0  # the face under the R100 does not see air
         cond = mat.conductivity * mat.thickness / m.length
         parts = [_qol(flow, cp.multiply(cond, w)), _qol(conv, th["h_conv"] * cp.multiply(faces, area)),
                  _qol(cont, th["h_contact"] * (inj.T @ area))]
@@ -223,7 +235,7 @@ class PlateProblem:
     def solve(self, r_max: float | None = None):
         if self.r_max is not None:
             self.r_max.value = r_max
-        for opts in (SOLVER, dict(solver=cp.CLARABEL, max_iter=400)):  # tight tolerances can stall near R_min
+        for opts in (SOLVER, dict(solver=cp.CLARABEL, max_iter=400), dict(solver=cp.SCS, eps=1e-7, max_iters=200000)):  # tight tolerances can stall near R_min
             try:
                 self.problem.solve(**opts)
             except cp.SolverError:
@@ -256,7 +268,7 @@ def thermal_resistance(m: Mesh, mat: Material, th: dict, w: np.ndarray) -> float
     np.add.at(face, m.bars[:, 0], w * m.length / 2)
     np.add.at(face, m.bars[:, 1], w * m.length / 2)
     faces = np.full(n, 2.0)
-    faces[m.seat_nodes] = 1.0
+    faces[m.covered] = 1.0
     # conductance matrix with the housing as node n, air grounded
     import scipy.sparse as sp
     from scipy.sparse.linalg import spsolve

@@ -32,3 +32,24 @@
 4. スライダに載せる質量（CAD のままなら 67 g で、脚だけが跳ぶ状態）。
 5. 部品の材料: CAD に材料が無い。manu/ の STL がある部品は PLA（中実）、下腿 sigh も PLA と仮定。
 6. 電池の電圧降下を入れるか（試験台を直流電源で動かすなら電池の制約は不要）。
+
+## Scope added (user 2026-12-10: three shared ChatGPT conversations — outer-rotor BLDC shape model, convex strength/heat conduction on a fixed design domain, McCormick bounds)
+
+1. **Motor shape as a continuous variable** (`two_link_jump/shape.py`, `families.py`). One shape variable x, all else fixed (user):
+   R100-like stack length x = l / 20 mm in [0.5, 2] (`configs/shape_r100_stack.toml`) and the tubular motor's winding layers in [1, 12]
+   (axial length is quantised by the 30 mm magnets, so the user chose the winding depth instead; `configs/shape_tube_layers.toml`).
+   Certified by spatial branch and bound on x with McCormick envelopes of the shape-trajectory products (user: keep the certificate).
+   The gear ratio stays enumerated. Thermal: adiabatic copper only. Objective: flight rise v^2/2g (= hip apex above take-off),
+   because the COM apex moves with the body's mass by itself.
+2. **Thigh link instead of the uniform bar** (`two_link_jump/link.py`, `scripts/thigh_link_study.py`, `configs/thigh_link.toml`).
+   The R100 is fixed to the thigh (user) — placed between the two plates at the thigh midpoint (old coil stack; gap 42 mm, R100 40.5 mm) —
+   and the plate it bolts to carries its heat to air (natural convection). Joint axes and the region where material may exist come from
+   all.STEP (user): current plate outline (stadium r 29.5 mm) plus the R100 seat; bearing lands and the seat flange are kept solid.
+   Plates designed by one SOCP on a ground structure: min mass s.t. compliance <= the CAD PLA plate, an equilibrium stress field within
+   the allowable stress, housing-to-air resistance <= target. Aluminium and PLA both (user). Mesh dependence is reported with two spacings.
+3. Evaluation by the achievement ratio H(design, n) / H*(n) over jump counts (conversation 3): not yet done.
+
+Decisions taken here and open for the user: R100 at the thigh midpoint (position not yet a variable); the design load
+(N = 6 at full current, quasi-static foot reaction, torque split 1/N at the seat); stiffness reference = the CAD PLA plate;
+strength guaranteed only against plastic collapse — elastic peaks sit in vanishing bars (singular optimum) and need a
+manufacturable shape and an FE check before building; two-node thermal is not yet in the shape mode.

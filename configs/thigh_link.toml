@@ -13,6 +13,8 @@ seat_x = {value = -0.03618, source = "derived:all.STEP old coil stack axis (pin 
 seat_z = {value = -0.09323, source = "derived:all.STEP old coil stack axis (pin A) = thigh midpoint"}
 seat_radius = {value = 0.0534, source = "derived:MOTOR R100 ASSY.STEP back housing outer radius 53.4 mm"}
 seat_inner = {value = 0.0185, source = "derived:MOTOR R100 ASSY.STEP 6805 bearing outer radius 18.5 mm (hub, no plate contact inside)"}
+bearing_land = {value = 0.006, source = "assumed:solid boss around the 30-47 bearing bores (non-design); bound [0.004, 0.010]"}
+seat_flange = {value = 0.008, source = "assumed:solid ring inside the housing rim where it bolts on (non-design; hole circle not in the STEP); bound [0.005, 0.012]"}
 
 [aluminium]
 density = {value = 2700.0, source = "assumed:A5052/A6061"}
