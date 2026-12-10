@@ -1,0 +1,79 @@
+{
+  "config": "configs\\linear_tube\\L12.toml",
+  "config_sha256": "37a1c2ffe30578eb2fd9f43c5cd89ad9ca519b842774fb29567283bf73ea956a",
+  "git": "ed583e7",
+  "intervals": 60,
+  "crouch_on_stop": true,
+  "thermal_model": "Adiabatic",
+  "rows": [
+    {
+      "ratio": null,
+      "jumps": 1,
+      "status": "ok",
+      "apex_bound_m": 0.28492215167946644,
+      "apex_m": 0.28488935938885357,
+      "relative_gap": 0.0001151053541740451,
+      "rise_from_crouch_m": 0.07813897836735809,
+      "push_copper_j": 69.21226560516155,
+      "crouch_copper_j": 0.0,
+      "heat_budget_use": 0.05764624422164379,
+      "energy_budget_use": 0.00011094236616960939,
+      "voltage_use": 0.9999999704934126,
+      "current_use": 0.3345474075186991,
+      "speed_use": 0.054183863462485334,
+      "push_time_s": 0.11242699473646721,
+      "period_s": 2.259092815570824
+    },
+    {
+      "ratio": null,
+      "jumps": 10,
+      "status": "ok",
+      "apex_bound_m": 0.284922449716725,
+      "apex_m": 0.28488935756963457,
+      "relative_gap": 0.0001161578915151969,
+      "rise_from_crouch_m": 0.07813897654813909,
+      "push_copper_j": 69.21207266096272,
+      "crouch_copper_j": 0.0,
+      "heat_budget_use": 0.5764608352023762,
+      "energy_budget_use": 0.0011094206428335954,
+      "voltage_use": 0.9999999429927087,
+      "current_use": 0.33454738685070057,
+      "speed_use": 0.05418386158485301,
+      "push_time_s": 0.11242670159242676,
+      "period_s": 2.259092517367426
+    },
+    {
+      "ratio": null,
+      "jumps": 30,
+      "status": "ok",
+      "apex_bound_m": 0.2652371254576053,
+      "apex_m": 0.2652368365650083,
+      "relative_gap": 1.0891873118101096e-06,
+      "rise_from_crouch_m": 0.05848645554351281,
+      "push_copper_j": 40.02089662796988,
+      "crouch_copper_j": 0.0,
+      "heat_budget_use": 0.9999908372366859,
+      "energy_budget_use": 0.0019231845824213675,
+      "voltage_use": 0.8250187837555759,
+      "current_use": 0.27598681505054623,
+      "speed_use": 0.02941658330188836,
+      "push_time_s": 0.1635552725637558,
+      "period_s": 2.237574635446049
+    },
+    {
+      "ratio": null,
+      "jumps": 100,
+      "status": "infeasible: relaxation infeasible at node 1: no push meets the constraints"
+    },
+    {
+      "ratio": null,
+      "jumps": 300,
+      "status": "infeasible: relaxation infeasible at node 1: no push meets the constraints"
+    },
+    {
+      "ratio": null,
+      "jumps": 1000,
+      "status": "infeasible: relaxation infeasible at node 1: no push meets the constraints"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "config": "configs\\linear_tube\\L01.toml",
+  "config_sha256": "1ca0ef7f4ea0bb4a4e10a3fc0940988ef80d2dc0779072db1204a4dafdb0ffb1",
+  "git": "ed583e7",
+  "intervals": 60,
+  "crouch_on_stop": true,
+  "thermal_model": "Adiabatic",
+  "rows": [
+    {
+      "ratio": null,
+      "jumps": 1,
+      "status": "infeasible: relaxation infeasible at node 1: no push meets the constraints"
+    },
+    {
+      "ratio": null,
+      "jumps": 10,
+      "status": "infeasible: relaxation infeasible at node 1: no push meets the constraints"
+    },
+    {
+      "ratio": null,
+      "jumps": 30,
+      "status": "infeasible: relaxation infeasible at node 1: no push meets the constraints"
+    },
+    {
+      "ratio": null,
+      "jumps": 100,
+      "status": "infeasible: relaxation infeasible at node 1: no push meets the constraints"
+    },
+    {
+      "ratio": null,
+      "jumps": 300,
+      "status": "infeasible: relaxation infeasible at node 1: no push meets the constraints"
+    },
+    {
+      "ratio": null,
+      "jumps": 1000,
+      "status": "infeasible: relaxation infeasible at node 1: no push meets the constraints"
+    }
+  ]
+}

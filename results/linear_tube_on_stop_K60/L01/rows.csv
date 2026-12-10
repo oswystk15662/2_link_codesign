@@ -1,0 +1,7 @@
+ratio,jumps,status
+,1,infeasible: relaxation infeasible at node 1: no push meets the constraints
+,10,infeasible: relaxation infeasible at node 1: no push meets the constraints
+,30,infeasible: relaxation infeasible at node 1: no push meets the constraints
+,100,infeasible: relaxation infeasible at node 1: no push meets the constraints
+,300,infeasible: relaxation infeasible at node 1: no push meets the constraints
+,1000,infeasible: relaxation infeasible at node 1: no push meets the constraints

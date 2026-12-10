@@ -1,4 +1,4 @@
-"""uv run --locked python -m two_link_jump CONFIG --jumps 1 10 100 [--ratios 8 12 16] [--intervals K] [--out DIR]
+"""uv run --locked python -m two_link_jump CONFIG --jumps 1 10 100 [--ratios 8 12 16] [--intervals K] [--crouch-on-stop] [--out DIR]
 
 For each gear ratio (rotary drive) and each required jump count, the highest
 certified apex. Writes DIR/summary.json and DIR/rows.csv.
@@ -52,6 +52,7 @@ def main() -> None:
     ap.add_argument("--ratios", type=float, nargs="+", help="gear ratios to sweep (rotary drive only)")
     ap.add_argument("--intervals", type=int, default=60)
     ap.add_argument("--out", type=Path)
+    ap.add_argument("--crouch-on-stop", action="store_true", help="crouch held by a stop, motor off: no crouch heat or energy")
     args = ap.parse_args()
     raw = args.config.read_bytes()
     leg, drive, ratio, thermal, task = load(tomllib.loads(raw.decode()))
@@ -63,7 +64,7 @@ def main() -> None:
         row = {"ratio": n_ratio, "jumps": jumps}
         try:
             r = best_for_count(leg, drive, n_ratio, jumps, thermal, task["crouch_time_s"],
-                               task["allowed_winding_rise_k"], task["usable_battery_j"], args.intervals)
+                               task["allowed_winding_rise_k"], task["usable_battery_j"], args.intervals, args.crouch_on_stop)
         except Infeasible as e:
             rows.append({**row, "status": f"infeasible: {e}"})
             continue
@@ -80,7 +81,7 @@ def main() -> None:
     summary = {
         "config": str(args.config), "config_sha256": hashlib.sha256(raw).hexdigest(),
         "git": subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip() or None,
-        "intervals": args.intervals, "thermal_model": type(thermal).__name__, "rows": rows,
+        "intervals": args.intervals, "crouch_on_stop": args.crouch_on_stop, "thermal_model": type(thermal).__name__, "rows": rows,
     }
     text = json.dumps(summary, indent=2)
     if args.out:

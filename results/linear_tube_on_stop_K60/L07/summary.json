@@ -1,0 +1,66 @@
+{
+  "config": "configs\\linear_tube\\L07.toml",
+  "config_sha256": "1b7a7665a7a9f45547241588694cbdd6dc728cfdb9e78a63f39335d6eca52f2d",
+  "git": "ed583e7",
+  "intervals": 60,
+  "crouch_on_stop": true,
+  "thermal_model": "Adiabatic",
+  "rows": [
+    {
+      "ratio": null,
+      "jumps": 1,
+      "status": "ok",
+      "apex_bound_m": 0.30163899753585055,
+      "apex_m": 0.3016361614145111,
+      "relative_gap": 9.40245800153626e-06,
+      "rise_from_crouch_m": 0.09567845187050811,
+      "push_copper_j": 107.6919732911373,
+      "crouch_copper_j": 0.0,
+      "heat_budget_use": 0.1840312556059591,
+      "energy_budget_use": 0.0001720808243386959,
+      "voltage_use": 0.9999999040267564,
+      "current_use": 0.6870346948383919,
+      "speed_use": 0.07144681885408224,
+      "push_time_s": 0.08470313465259299,
+      "period_s": 2.2753680856671474
+    },
+    {
+      "ratio": null,
+      "jumps": 10,
+      "status": "ok",
+      "apex_bound_m": 0.27653052970291175,
+      "apex_m": 0.27653024302774465,
+      "relative_gap": 1.0366864902951572e-06,
+      "rise_from_crouch_m": 0.07057253348374165,
+      "push_copper_j": 58.517854511174484,
+      "crouch_copper_j": 0.0,
+      "heat_budget_use": 0.9999922846566077,
+      "energy_budget_use": 0.0009370036713889678,
+      "voltage_use": 0.6118283822185484,
+      "current_use": 0.41173449486910313,
+      "speed_use": 0.047292493752797066,
+      "push_time_s": 0.12845364714632398,
+      "period_s": 2.254439336527433
+    },
+    {
+      "ratio": null,
+      "jumps": 30,
+      "status": "infeasible: relaxation infeasible at node 1: no push meets the constraints"
+    },
+    {
+      "ratio": null,
+      "jumps": 100,
+      "status": "infeasible: relaxation infeasible at node 1: no push meets the constraints"
+    },
+    {
+      "ratio": null,
+      "jumps": 300,
+      "status": "infeasible: relaxation infeasible at node 1: no push meets the constraints"
+    },
+    {
+      "ratio": null,
+      "jumps": 1000,
+      "status": "infeasible: relaxation infeasible at node 1: no push meets the constraints"
+    }
+  ]
+}

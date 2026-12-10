@@ -1,0 +1,53 @@
+{
+  "config": "configs\\linear_tube\\L03.toml",
+  "config_sha256": "3c446ca4ff47fe2058ac40ca40ff76ef724e43fe15b2554aa354b9ec4ebee2c4",
+  "git": "ed583e7",
+  "intervals": 60,
+  "crouch_on_stop": true,
+  "thermal_model": "Adiabatic",
+  "rows": [
+    {
+      "ratio": null,
+      "jumps": 1,
+      "status": "ok",
+      "apex_bound_m": 0.2831229654602196,
+      "apex_m": 0.28312295071462623,
+      "relative_gap": 5.208194291645319e-08,
+      "rise_from_crouch_m": 0.07769676791004115,
+      "push_copper_j": 109.46000521482483,
+      "crouch_copper_j": 0.0,
+      "heat_budget_use": 0.5180323631300912,
+      "energy_budget_use": 0.00017376744998945587,
+      "voltage_use": 0.535963648104042,
+      "current_use": 0.999999659413891,
+      "speed_use": 0.05614106356578995,
+      "push_time_s": 0.10901973043983366,
+      "period_s": 2.257486048696892
+    },
+    {
+      "ratio": null,
+      "jumps": 10,
+      "status": "infeasible: relaxation infeasible at node 1: no push meets the constraints"
+    },
+    {
+      "ratio": null,
+      "jumps": 30,
+      "status": "infeasible: relaxation infeasible at node 1: no push meets the constraints"
+    },
+    {
+      "ratio": null,
+      "jumps": 100,
+      "status": "infeasible: relaxation infeasible at node 1: no push meets the constraints"
+    },
+    {
+      "ratio": null,
+      "jumps": 300,
+      "status": "infeasible: relaxation infeasible at node 1: no push meets the constraints"
+    },
+    {
+      "ratio": null,
+      "jumps": 1000,
+      "status": "infeasible: relaxation infeasible at node 1: no push meets the constraints"
+    }
+  ]
+}

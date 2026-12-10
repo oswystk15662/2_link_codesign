@@ -1,0 +1,7 @@
+ratio,jumps,status,apex_bound_m,apex_m,relative_gap,rise_from_crouch_m,push_copper_j,crouch_copper_j,heat_budget_use,energy_budget_use,voltage_use,current_use,speed_use,push_time_s,period_s
+,1,ok,0.30163899753585055,0.3016361614145111,9.40245800153626e-06,0.09567845187050811,107.6919732911373,0.0,0.1840312556059591,0.0001720808243386959,0.9999999040267564,0.6870346948383919,0.07144681885408224,0.08470313465259299,2.2753680856671474
+,10,ok,0.27653052970291175,0.27653024302774465,1.0366864902951572e-06,0.07057253348374165,58.517854511174484,0.0,0.9999922846566077,0.0009370036713889678,0.6118283822185484,0.41173449486910313,0.047292493752797066,0.12845364714632398,2.254439336527433
+,30,infeasible: relaxation infeasible at node 1: no push meets the constraints,,,,,,,,,,,,,
+,100,infeasible: relaxation infeasible at node 1: no push meets the constraints,,,,,,,,,,,,,
+,300,infeasible: relaxation infeasible at node 1: no push meets the constraints,,,,,,,,,,,,,
+,1000,infeasible: relaxation infeasible at node 1: no push meets the constraints,,,,,,,,,,,,,

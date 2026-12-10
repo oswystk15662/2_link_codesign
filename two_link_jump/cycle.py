@@ -74,8 +74,10 @@ class Result:
 
 
 def best_for_count(leg: Leg, d: Drive, ratio: float | None, jumps: int, thermal: Adiabatic | TwoNode,
-                   crouch_s: float, allowed_rise_k: float, usable_battery_j: float, intervals: int) -> Result:
-    down = crouch(leg, d, ratio, crouch_s)
+                   crouch_s: float, allowed_rise_k: float, usable_battery_j: float, intervals: int,
+                   crouch_on_stop: bool = False) -> Result:
+    # crouch_on_stop: the leg waits crouched on a mechanical stop with the motor off (user 2026-12-10); period unchanged
+    down = dict(feasible=True, copper_j=0.0, battery_j=0.0, peak_current_a=0.0) if crouch_on_stop else crouch(leg, d, ratio, crouch_s)
     if not down.get("feasible"):
         raise Infeasible("crouch exceeds the motor limits")
     c = coefficients(leg, intervals, ratio)

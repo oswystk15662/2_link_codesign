@@ -1,0 +1,66 @@
+{
+  "config": "configs\\linear_tube\\L09.toml",
+  "config_sha256": "ee063d715867b664ff95644b4e236740395bd0dc09147052676f853bbc6b52b6",
+  "git": "ed583e7",
+  "intervals": 60,
+  "crouch_on_stop": true,
+  "thermal_model": "Adiabatic",
+  "rows": [
+    {
+      "ratio": null,
+      "jumps": 1,
+      "status": "ok",
+      "apex_bound_m": 0.29401803790300884,
+      "apex_m": 0.2940180250887974,
+      "relative_gap": 4.358308122718897e-08,
+      "rise_from_crouch_m": 0.08775748188575172,
+      "push_copper_j": 86.17302812234495,
+      "crouch_copper_j": 0.0,
+      "heat_budget_use": 0.1061743024861372,
+      "energy_budget_use": 0.00013798940054276512,
+      "voltage_use": 0.9999999810473014,
+      "current_use": 0.4950456057274691,
+      "speed_use": 0.064212161679631,
+      "push_time_s": 0.09442318331531625,
+      "period_s": 2.266723466879374
+    },
+    {
+      "ratio": null,
+      "jumps": 10,
+      "status": "ok",
+      "apex_bound_m": 0.29202102514314354,
+      "apex_m": 0.292017985564557,
+      "relative_gap": 1.040887457898737e-05,
+      "rise_from_crouch_m": 0.08575744236151134,
+      "push_copper_j": 81.16094523098327,
+      "crouch_copper_j": 0.0,
+      "heat_budget_use": 0.9999888522869214,
+      "energy_budget_use": 0.0013003216689910688,
+      "voltage_use": 0.9999986503491881,
+      "current_use": 0.4846428003244652,
+      "speed_use": 0.06239644660762812,
+      "push_time_s": 0.10803259019657724,
+      "period_s": 2.2755312753636048
+    },
+    {
+      "ratio": null,
+      "jumps": 30,
+      "status": "infeasible: relaxation infeasible at node 1: no push meets the constraints"
+    },
+    {
+      "ratio": null,
+      "jumps": 100,
+      "status": "infeasible: relaxation infeasible at node 1: no push meets the constraints"
+    },
+    {
+      "ratio": null,
+      "jumps": 300,
+      "status": "infeasible: relaxation infeasible at node 1: no push meets the constraints"
+    },
+    {
+      "ratio": null,
+      "jumps": 1000,
+      "status": "infeasible: relaxation infeasible at node 1: no push meets the constraints"
+    }
+  ]
+}

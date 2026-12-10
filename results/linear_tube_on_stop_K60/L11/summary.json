@@ -1,0 +1,66 @@
+{
+  "config": "configs\\linear_tube\\L11.toml",
+  "config_sha256": "156dfbddf35e6416bf02fd0deb92410964063220fd5279b0907a7916926af8b9",
+  "git": "ed583e7",
+  "intervals": 60,
+  "crouch_on_stop": true,
+  "thermal_model": "Adiabatic",
+  "rows": [
+    {
+      "ratio": null,
+      "jumps": 1,
+      "status": "error: relaxation solver_error: no bound"
+    },
+    {
+      "ratio": null,
+      "jumps": 10,
+      "status": "ok",
+      "apex_bound_m": 0.28767319240130407,
+      "apex_m": 0.28767019839588465,
+      "relative_gap": 1.0407770551542495e-05,
+      "rise_from_crouch_m": 0.08108721308501013,
+      "push_copper_j": 73.52606099466014,
+      "crouch_copper_j": 0.0,
+      "heat_budget_use": 0.6907885416596569,
+      "energy_budget_use": 0.0011784763780908628,
+      "voltage_use": 0.9999999918395159,
+      "current_use": 0.37738121703099625,
+      "speed_use": 0.05743745664258888,
+      "push_time_s": 0.10586247263105683,
+      "period_s": 2.2608745033361064
+    },
+    {
+      "ratio": null,
+      "jumps": 30,
+      "status": "ok",
+      "apex_bound_m": 0.26174858337334606,
+      "apex_m": 0.261748262941101,
+      "relative_gap": 1.2242000824405524e-06,
+      "rise_from_crouch_m": 0.05516527763022647,
+      "push_copper_j": 35.47893552507431,
+      "crouch_copper_j": 0.0,
+      "heat_budget_use": 0.9999900089622513,
+      "energy_budget_use": 0.0017038104357303804,
+      "voltage_use": 0.7628240521196565,
+      "current_use": 0.2878311938245662,
+      "speed_use": 0.025499511588684964,
+      "push_time_s": 0.18050232951005007,
+      "period_s": 2.2341895289089297
+    },
+    {
+      "ratio": null,
+      "jumps": 100,
+      "status": "infeasible: relaxation infeasible at node 1: no push meets the constraints"
+    },
+    {
+      "ratio": null,
+      "jumps": 300,
+      "status": "infeasible: relaxation infeasible at node 1: no push meets the constraints"
+    },
+    {
+      "ratio": null,
+      "jumps": 1000,
+      "status": "infeasible: relaxation infeasible at node 1: no push meets the constraints"
+    }
+  ]
+}

@@ -31,3 +31,10 @@ def test_more_jumps_lower_the_apex(leg, drive):
     assert many.certificate.achieved < few.certificate.achieved
     assert many.certificate.push["copper_j"] + many.crouch["copper_j"] <= 0.15 * COPPER_J_PER_KG_K * 20 / 60 * (1 + 1e-6)
     assert few.period_s == pytest.approx(2.0 + few.certificate.push["push_time_s"] + 2 * few.certificate.push["takeoff_com_speed_m_s"] / G)
+
+
+def test_crouch_on_stop_costs_nothing_and_jumps_no_lower(leg, drive):
+    run = lambda stop: best_for_count(leg, drive, 16.0, 60, Adiabatic(0.15), 2.0, 20.0, 6.4e5, 20, stop)
+    held, rest = run(False), run(True)
+    assert rest.crouch["copper_j"] == 0.0 and rest.heat_budget_j > held.heat_budget_j
+    assert rest.certificate.achieved >= held.certificate.achieved * (1 - 1e-6)
