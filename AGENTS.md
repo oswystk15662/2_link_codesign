@@ -9,3 +9,4 @@
 - `STATUS.md` is the only status file; keep it short. Requirement or scope changes go into `PLAN.md` with date and source.
 - Commit each meaningful unit with the check command and its result in the body.
 - 日本語の「全」と英単語「suite」を連結した呼び方は使わない。「全テスト」と書く。
+- Slides (user, 2026-12-10): 発表スライドの構成は、今できることではなく、研究として本来必要なことから決める。必要な項目ができていなければ「まだできていない」と書く。手元の結果や代用で埋めて、できたように見せない。従来法との比較には先行研究の手法そのものを使う。自分で作った代用を従来法と呼ばない。
