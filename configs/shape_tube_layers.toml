@@ -1,0 +1,10 @@
+# Shape mode (user 2026-12-10): winding layers of the self-wound tubular motor as a continuous variable
+# (a partial last layer between integers). Leg, drive limits and task come from the grid configs.
+[task]
+crouch_time_s = {value = 2.0, source = "user:4-link quasi-static crouch 2 s (2026-09-21); next jump starts on return to the take-off posture (user 2026-12-06)"}
+allowed_winding_rise_k = {value = 20.0, source = "user:2026-12-06 keep the 4-link 20 K budget for now"}
+usable_battery_j = {value = 639360.0, source = "assumed:4-link 12S 5 Ah pack x 0.8 usable; irrelevant if the rig runs from a bench supply"}
+
+[shape]
+family = "tube_layers"
+grid = "configs/linear_tube"

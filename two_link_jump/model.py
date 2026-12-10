@@ -45,6 +45,12 @@ class Leg:
     crouch_knee_rad: float  # phi0, knee flexion at the start of the push
     takeoff_knee_rad: float  # knee flexion at take-off
     actuator: Actuator | None = None
+    # Thigh as a designed link (link.py) instead of a uniform slender bar (user 2026-12-10):
+    thigh_inertia_kg_m2: float | None = None  # about its centre; None: thigh_kg * thigh_m^2 / 12
+    thigh_com_lateral_m: float = 0.0  # centre offset from the hip-knee line toward the foot side
+    # sigma J_r N for a rotor carried by the thigh: its spin is N sdot + sigma * thigh rate, the
+    # cross term sigma J_r N (thigh rate) sdot is added to m(s); the drive keeps J_r (N sdot)^2 / 2.
+    thigh_rotor_coupling_kg_m2: float = 0.0
 
     @property
     def stroke_rad(self) -> float:
@@ -88,10 +94,13 @@ def bodies(leg: Leg, s: float):
     phi, alpha, knee, hip = _frame(leg, s)
     l1, l2 = leg.thigh_m, leg.shank_m
     thigh_com = hip + leg.thigh_com_from_hip * (knee - hip)
+    if leg.thigh_com_lateral_m:
+        n = np.array([-(knee - hip)[1], (knee - hip)[0]]) / l1
+        thigh_com = thigh_com + leg.thigh_com_lateral_m * (n if n @ -hip > 0 else -n)  # foot at the origin
     shank_com = knee * (1.0 - leg.shank_com_from_knee)
     out = [
         (leg.body_kg, hip, 0.0, 0.0),
-        (leg.thigh_kg, thigh_com, alpha - phi, leg.thigh_kg * l1**2 / 12.0),
+        (leg.thigh_kg, thigh_com, alpha - phi, leg.thigh_kg * l1**2 / 12.0 if leg.thigh_inertia_kg_m2 is None else leg.thigh_inertia_kg_m2),
         (leg.shank_kg, shank_com, alpha, leg.shank_kg * l2**2 / 12.0),
     ]
     a = leg.actuator
@@ -116,6 +125,8 @@ def mass(leg: Leg, s: float) -> float:
         v = _d(lambda x: bodies(leg, x)[k][1], s, h)
         w = _d(lambda x: bodies(leg, x)[k][2], s, h)
         total += mk * float(v @ v) + ik * w * w
+        if k == 1:  # thigh
+            total += 2 * leg.thigh_rotor_coupling_kg_m2 * w
     return total
 
 

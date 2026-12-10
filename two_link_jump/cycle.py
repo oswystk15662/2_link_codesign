@@ -40,7 +40,8 @@ def crouch(leg: Leg, d: Drive, ratio: float | None, duration_s: float, samples: 
     dg = np.array([(g_of(x + h) - g_of(x - h)) / (2 * h) for x in s])
     tau = m * sdd + 0.5 * dm * sd**2 + dV
     eta = np.where(tau * sd >= 0, 1 / d.efficiency, d.efficiency)  # lowering: the load drives the transmission
-    i = (tau * eta / g + d.rotor_inertia * (dg * sd**2 + g * sdd)) / d.kt
+    torque = tau * eta / g + d.rotor_inertia * (dg * sd**2 + g * sdd)
+    i = torque / d.kt
     volt = d.ke * g * sd + d.resistance_ohm * i
     dt = duration_s / samples
     return {
@@ -49,6 +50,7 @@ def crouch(leg: Leg, d: Drive, ratio: float | None, duration_s: float, samples: 
         "copper_j": float((d.resistance_ohm * i**2).sum() * dt),
         "battery_j": float(np.maximum(volt * i, 0.0).sum() * dt),
         "peak_current_a": float(np.abs(i).max()),
+        "motor_torque_nm": torque,  # per sample, for shape.crouch_heat_lower
     }
 
 

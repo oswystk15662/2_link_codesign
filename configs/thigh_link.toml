@@ -1,0 +1,52 @@
+# Heat-sinking thigh link for the R100 version (user 2026-12-10): the R100 sits between the two thigh plates at the
+# thigh midpoint (old coil stack position; plates' inner faces 42 mm apart, R100 40.5 mm thick) with its back housing
+# bolted to one plate. Geometry from C:\Users\oswys\Desktop\CADkei\kenkyu\ishiyama\all.STEP (STEP frame x, z in m;
+# hip at the origin) and MOTOR R100 ASSY.STEP. Used by scripts/thigh_link_study.py with configs/ishiyama_r100_twonode_est.toml.
+[domain]
+hip_x = {value = 0.0, source = "derived:all.STEP hip_shaft axis"}
+hip_z = {value = 0.0, source = "derived:all.STEP hip_shaft axis"}
+knee_x = {value = -0.07236, source = "derived:all.STEP knee bearing (30-47) axis"}
+knee_z = {value = -0.18645, source = "derived:all.STEP knee bearing (30-47) axis"}
+plate_radius = {value = 0.0295, source = "derived:all.STEP thigh plate outline = arcs r 29.5 mm about both axes joined by tangents"}
+bore_radius = {value = 0.0195, source = "derived:all.STEP thigh plate holes r 19.5 mm at hip and knee"}
+seat_x = {value = -0.03618, source = "derived:all.STEP old coil stack axis (pin A) = thigh midpoint"}
+seat_z = {value = -0.09323, source = "derived:all.STEP old coil stack axis (pin A) = thigh midpoint"}
+seat_radius = {value = 0.0534, source = "derived:MOTOR R100 ASSY.STEP back housing outer radius 53.4 mm"}
+seat_inner = {value = 0.0185, source = "derived:MOTOR R100 ASSY.STEP 6805 bearing outer radius 18.5 mm (hub, no plate contact inside)"}
+
+[aluminium]
+density = {value = 2700.0, source = "assumed:A5052/A6061"}
+young = {value = 70.0e9, source = "assumed:A5052/A6061"}
+conductivity = {value = 150.0, source = "assumed:A5052 138, A6061 167 W/m/K; bound [138, 167]"}
+heat_capacity = {value = 900.0, source = "assumed:aluminium"}
+thickness = {value = 0.004, source = "assumed:plate stock; bound [0.003, 0.006]; inner faces stay at y = +-21 mm"}
+allowable_stress = {value = 100.0e6, source = "assumed:A5052-H32 yield ~195 MPa / 2; bound [80, 120] MPa"}
+
+[pla]
+density = {value = 1240.0, source = "assumed:solid print, as the leg configs; bound 0.6-1.24 for infill"}
+young = {value = 3.5e9, source = "assumed:printed PLA; bound [2.5, 3.5] GPa"}
+conductivity = {value = 0.13, source = "assumed:PLA"}
+heat_capacity = {value = 1800.0, source = "assumed:PLA"}
+thickness = {value = 0.012, source = "derived:all.STEP thigh plates y 21-33 mm"}
+allowable_stress = {value = 25.0e6, source = "assumed:printed PLA ~50 MPa / 2; brittle, so the collapse bound is optimistic"}
+
+[thermal]
+h_conv = {value = 10.0, source = "assumed:natural convection + radiation as ishiyama_r100_twonode_est housing_ambient; bound [6, 15]"}
+h_contact = {value = 2000.0, source = "assumed:bolted Al-Al contact as the stator-hub contact in ishiyama_r100_twonode_est; bound [1000, 5000]"}
+
+[loads]
+crouch_knee_rad = {value = 1.5, source = "derived:leg crouch_knee_rad"}
+takeoff_knee_rad = {value = 0.7, source = "derived:leg takeoff_knee_rad"}
+design_ratio = {value = 6.0, source = "assumed:largest gear ratio studied; design knee torque = N Kt I_max eta = 59.5 N m"}
+motor_share = {value = 0.25, source = "assumed:stator reaction tau / N with N = 4 at the seat, the rest of -tau at the knee; belt pull not modelled"}
+
+[parts]
+other_thigh_kg = {value = 0.301, source = "derived:R100 config thigh_kg 0.6325 minus the two PLA plates 2 x 133.66 cm3 x 1.24 = 0.3315 kg (bearings 30-47, futa), half at each joint"}
+hip_parts_kg = {value = 0.06725, source = "derived:all.STEP hip parts on the slider (body_kg without the R100)"}
+motor_kg = {value = 0.731, source = "catalog:cubemars-r100 mass"}
+motor_inertia = {value = 1.14e-3, source = "derived:MOTOR R100 ASSY.STEP stator side about its axis 8.9e-4 (housing Al, stator Fe, copper solid, bearings) + rotor 2.5e-4 (drive rotor_inertia); bound [8e-4, 1.6e-3]"}
+rotor_spin_sign = {value = 1.0, source = "assumed:rotor spin adds to the thigh rotation (heavier case); -1 if the drive reverses it"}
+
+[mesh]
+h_coarse = {value = 0.008, source = "assumed:ground-structure spacing; results compared with h_fine"}
+h_fine = {value = 0.006, source = "assumed:ground-structure spacing"}
