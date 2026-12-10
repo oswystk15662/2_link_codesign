@@ -22,6 +22,14 @@ def test_unlimited_when_periodic_peak_stays_below():
     assert jump_count(single_node(50.0, 2.0), 1.0, 10.0, 3.0) == math.inf
 
 
+def test_count_near_the_steady_threshold_terminates():
+    # Bisection for a count past the steady state lands on the threshold heat; this used to raise.
+    from two_link_jump.cycle import heat_per_cycle_limit
+    net = TwoNode(38.5, 234.0, 0.32, 3.0)
+    q = heat_per_cycle_limit(net, 10000, 2.6, 20.0)
+    assert jump_count(net, q, 2.6, 20.0) >= 10000
+
+
 def test_count_falls_as_heat_rises():
     net = TwoNode(60.0, 300.0, 0.5, 1.5)
     counts = [jump_count(net, q, 2.0, 5.0) for q in (8.0, 12.0, 16.0)]

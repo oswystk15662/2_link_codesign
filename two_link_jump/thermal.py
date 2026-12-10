@@ -30,7 +30,8 @@ def jump_count(net: TwoNode, heat_per_jump_j: float, period_s: float, allowed_ri
     relax = expm(a * period_s)
     kick = np.array([heat_per_jump_j / cw, 0.0])
     before = np.linalg.solve(np.eye(2) - relax, relax @ kick)  # periodic state just before a jump
-    if before[0] + kick[0] <= allowed_rise_k:
+    # Relative slack: at the threshold, rounding can keep the iterated peak just below the limit forever.
+    if before[0] + kick[0] <= allowed_rise_k * (1 + 1e-9):
         return math.inf
     x = np.zeros(2)
     for n in range(limit):

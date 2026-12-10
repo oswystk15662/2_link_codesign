@@ -1,0 +1,43 @@
+# Leg of C:\Users\oswys\Desktop\CADkei\kenkyu\ishiyama\all.STEP (SolidWorks 2026, 2026-12-05 18:56).
+# Masses = CAD volume x assumed density: PLA 1.24 g/cm3 for the parts in manu/*.STL (3D printed, solid;
+# bound 0.6-1.24 for infill), steel 7.85 for bearings/guide, Al 2.70 for hip_adapter, NdFeB rod 7.5.
+[leg]
+thigh_m = {value = 0.200, source = "derived:all.STEP hip_shaft axis (0,0) to knee bearing axis (-72.36,-186.45) mm"}
+shank_m = {value = 0.200, source = "derived:all.STEP knee axis to sigh foot-arc centre (67.2,-329.7) mm (arc radius 10 mm ignored)"}
+thigh_kg = {value = 0.6325, source = "derived:all.STEP thigh as in the linear version minus the pin-A bearings and spacers; bound [0.43, 0.68]"}
+shank_kg = {value = 0.1709, source = "derived:all.STEP sigh (PLA, material not in CAD; bound to 0.35 kg if aluminium) + pin-B 5-13, 3to5_2, hiro_zagane"}
+body_kg = {value = 0.79825, source = "derived:all.STEP hip parts 0.06725 kg + R100 0.731 kg (catalog:cubemars-r100 mass, as 4-link) on the slider; reducer mass not included"}
+thigh_com_from_hip = {value = 0.5088, source = "derived:all.STEP part centres along the thigh"}
+shank_com_from_knee = {value = 0.3538, source = "derived:all.STEP sigh centre 67.3 mm and pin B 100 mm from knee (2 mm lateral offset ignored)"}
+crouch_knee_rad = {value = 1.5, source = "assumed:inside the CAD stroke limit 1.56 rad (encoder plate meets the lower shaft collar at L = 128 mm); bound [1.2, 1.56]"}
+takeoff_knee_rad = {value = 0.7, source = "assumed:inside the CAD stroke limit 0.64 rad (coil top meets the upper shaft collar at L = 186 mm, collar position adjustable); bound [0.64, 1.0]"}
+
+# R100 version of the same leg (user 2026-12-06): linear motor parts removed, R100 on the hip
+# slider driving the knee through ratio N. Mass of the reducer and the knee transmission is not included.
+[drive]
+ratio = {value = 16.0, source = "assumed:4-link value; swept with --ratios"}
+efficiency = {value = 0.9, source = "assumed:as 4-link; bound [0.8, 1.0]"}
+kt = {value = 0.106, source = "catalog:cubemars-r100-kv90-page"}
+ke = {value = 0.106103, source = "derived:Ke = 60 / (2 pi Kv), Kv = 90 rpm/V (catalog:cubemars-r100-kv90-page)"}
+resistance_ohm = {value = 0.073, source = "measured:user 2026-10-30 line-to-line 60 mOhm at 1 kHz, scaled to 75 C (as 4-link)"}
+current_limit_a = {value = 104.0, source = "catalog:cubemars-r100-kv90-page peak_current_A"}
+bus_voltage_v = {value = 44.4, source = "derived:12S x 3.7 V, ideal bus (no sag)"}
+speed_limit = {value = 397.94, source = "derived:3800 rpm from catalog:cubemars-r100-kv90-page"}
+rotor_inertia = {value = 2.5054e-4, source = "assumed:4_link_codesign mechanical_candidates.yaml motor.rotor_inertia_kg_m2 (bounded provisional)"}
+
+[task]
+crouch_time_s = {value = 2.0, source = "user:4-link quasi-static crouch 2 s (2026-09-21); next jump starts on return to the take-off posture (user 2026-12-06)"}
+allowed_winding_rise_k = {value = 20.0, source = "user:2026-12-06 keep the 4-link 20 K budget for now"}
+usable_battery_j = {value = 639360.0, source = "assumed:4-link 12S 5 Ah pack x 0.8 usable"}
+
+# Two-node network ESTIMATED from C:\Users\oswys\Desktop\CADkei\cubemars-r100-motor-1.snapshot.10\MOTOR R100 ASSY.STEP (SolidWorks 2020, 2022-02-19); not measured (best corner of the bounds: large copper, rotor included, low resistances).
+# STEP volumes: COPPER 36 coils x 0.42 = 15.1 cm3 (135 g if solid), STATOR 28.4 cm3, BACK HOUSING 46.0 cm3,
+# rotor ring 16.2 cm3, rotor cup 27.9 cm3, 42 magnets 5.0 cm3, 2 bearings 6.2 cm3. Densities assumed (Fe 7.65,
+# Al 2.70, steel 7.85, NdFeB 7.5): non-copper 636 g, so the 731 g catalogue mass leaves ~95 g for copper (fill ~0.7).
+# Model: winding node = copper; housing node = stator + back housing + bearings (rotor across the air gap left out,
+# bound adds it). Each jump's copper heat enters the winding at once (thermal.py).
+[thermal]
+winding_j_per_k = {value = 52, source = "assumed:copper 0.10 kg x 385 J/kg/K from STEP volume and catalogue mass; bound [30.8, 52] (0.08-0.135 kg)"}
+housing_j_per_k = {value = 377, source = "assumed:stator 217 g x 460 + back housing 124 g x 900 + bearings 49 g x 460 from STEP volumes; bound [234, 377] (+ rotor 143 J/K)"}
+winding_housing_k_per_w = {value = 0.15, source = "assumed:coil-tooth contact 135 cm2 (40% of STEP coil area) through 0.2 mm liner (k 0.2) and 1.5 mm bundle (k 0.75), in series with stator-hub contact 50 cm2 at 2000 W/m2/K; bound [0.15, 1.0]"}
+housing_ambient_k_per_w = {value = 1.7, source = "assumed:outer area 0.033 m2 (phi 106.8 mm, height 45 mm) x 10 W/m2/K natural convection + radiation, no conduction to the mount; bound [1.7, 5.3] (h 6-15, height 40-62 mm)"}

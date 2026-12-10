@@ -1,0 +1,12 @@
+....................                                                     [100%]
+============================== warnings summary ===============================
+tests/test_ocp.py::test_heat_budget_binds_and_lowers_the_apex
+  C:\Users\oswys\kenkyu\2_link_codesign\two_link_jump\ocp.py:141: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+    problem.solve(**SOLVER)
+
+tests/test_ocp.py::test_linear_actuator_push_is_certified
+  C:\Users\oswys\kenkyu\2_link_codesign\two_link_jump\ocp.py:116: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+    self.main.solve(**SOLVER)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+20 passed, 2 warnings in 2.95s
