@@ -1,0 +1,45 @@
+# Tubular motor wound by the user (2026-12-10): 135 turns per coil (5 layers of 27), phi 0.6 mm, 3 coils at 20 mm pitch; rod 7 x N40 phi8x30 axial, like poles facing, in PTFE 8/10.
+# Constants from scripts/tubular_motor.py (field of the magnets' surface currents, ironless). Not measured.
+# Leg of C:\Users\oswys\Desktop\CADkei\kenkyu\ishiyama\all.STEP (SolidWorks 2026, 2026-12-05 18:56).
+# Masses = CAD volume x assumed density: PLA 1.24 g/cm3 for the parts in manu/*.STL (3D printed, solid;
+# bound 0.6-1.24 for infill), steel 7.85 for bearings/guide, Al 2.70 for hip_adapter, NdFeB rod 7.5.
+[leg]
+thigh_m = {value = 0.200, source = "derived:all.STEP hip_shaft axis (0,0) to knee bearing axis (-72.36,-186.45) mm"}
+shank_m = {value = 0.200, source = "derived:all.STEP knee axis to sigh foot-arc centre (67.2,-329.7) mm (arc radius 10 mm ignored)"}
+thigh_kg = {value = 0.6486, source = "derived:all.STEP 2 thigh plates + 2 knee futa + 2 pin-A 3to5_2 (PLA) + 4 bearings 30-47 + 4 pin-A 5-13 (steel, solid volume); bound [0.45, 0.70]"}
+shank_kg = {value = 0.1709, source = "derived:all.STEP sigh (PLA, material not in CAD; bound to 0.35 kg if aluminium) + pin-B 5-13, 3to5_2, hiro_zagane"}
+body_kg = {value = 0.06725, source = "derived:all.STEP hip_shaft + hip futa (PLA) + hip_adapter (Al) + hip rail block SXEBZ10 (steel volume); no added load"}
+thigh_com_from_hip = {value = 0.5088, source = "derived:all.STEP part centres along the thigh"}
+shank_com_from_knee = {value = 0.3538, source = "derived:all.STEP sigh centre 67.3 mm and pin B 100 mm from knee (2 mm lateral offset ignored)"}
+crouch_knee_rad = {value = 1.5, source = "assumed:inside the CAD stroke limit 1.56 rad (encoder plate meets the lower shaft collar at L = 128 mm); bound [1.2, 1.56]"}
+takeoff_knee_rad = {value = 0.7, source = "assumed:inside the CAD stroke limit 0.64 rad (coil top meets the upper shaft collar at L = 186 mm, collar position adjustable); bound [0.64, 1.0]"}
+
+# Shaft-type linear motor of the same CAD: coils on a pivot at the thigh midpoint (pin A),
+# magnet rod phi10 x 480 mm on a pivot on the shank (pin B); both lie on one line in the CAD.
+[actuator]
+thigh_pin_from_knee_m = {value = 0.100, source = "derived:all.STEP coil/bearing stack at (-36.18,-93.23) mm, on the thigh axis"}
+shank_pin_from_knee_m = {value = 0.100, source = "derived:all.STEP pin B (13.18,-242.72) mm: 100.0 mm along the shank"}
+shank_pin_inside_m = {value = 0.022, source = "derived:all.STEP pin B 22.0 mm toward the flexion side"}
+upper_kg = {value = 0.17931, source = "derived:scripts/tubular_motor.py 5 layers: all.STEP upper 0.1573 kg with its 3 coil_w (28 g) replaced by the wound copper; bobbins as CAD"}
+upper_inertia_kg_m2 = {value = 3.0e-4, source = "assumed:point-mass estimate of the coil stack and encoder plates about pin A; bound [1e-4, 1e-3]"}
+lower_kg = {value = 0.194231, source = "derived:scripts/tubular_motor.py 5 layers: rod of 7 N40 phi8x30 in PTFE 8/10 x 210 mm + the other all.STEP rod-side parts"}
+lower_com_from_shank_pin_m = {value = 0.131493, source = "derived:scripts/tubular_motor.py 5 layers: same parts along pin B -> A"}
+lower_inertia_kg_m2 = {value = 0.00095166, source = "derived:scripts/tubular_motor.py 5 layers: same parts as slender rods about their common centre"}
+
+[task]
+crouch_time_s = {value = 2.0, source = "user:4-link quasi-static crouch 2 s (2026-09-21); next jump starts on return to the take-off posture (user 2026-12-06)"}
+allowed_winding_rise_k = {value = 20.0, source = "user:2026-12-06 keep the 4-link 20 K budget for now"}
+usable_battery_j = {value = 639360.0, source = "assumed:4-link 12S 5 Ah pack x 0.8 usable; irrelevant if the rig runs from a bench supply"}
+
+[thermal]
+copper_kg = {value = 0.05001, source = "derived:scripts/tubular_motor.py 5 layers: 3 coils x 135 turns x 2 pi r_mean x phi0.6 Cu"}
+
+[drive]
+efficiency = {value = 1.0, source = "derived:direct drive"}
+kt = {value = 1.18313, source = "derived:scripts/tubular_motor.py 5 layers: sqrt(3) x fundamental per-phase force constant, mean over the push (min 1.148, ripple 0.058); Br 1.26 T assumed, bound [1.25, 1.28]"}
+ke = {value = 1.2207, source = "derived:scripts/tubular_motor.py 5 layers: max(Kt, peak line-line back-EMF per speed over the push)"}
+resistance_ohm = {value = 0.975882, source = "derived:scripts/tubular_motor.py 5 layers: line-line = 2 x phase, copper at 75 C, leads not included"}
+current_limit_a = {value = 43.3013, source = "assumed:driver 50 A peak phase current (driver not chosen; bound [20, 100]) x sqrt(3)/2 for the DC equivalent"}
+bus_voltage_v = {value = 44.4, source = "user:2026-12-10 same 44.4 V system as the R100 (12S x 3.7 V, ideal bus)"}
+speed_limit = {value = 14.1, source = "assumed:AMT102 15000 rpm on the z18 m1 pinion of the rack (all.STEP); no other limit known"}
+rotor_inertia = {value = 0.0, source = "derived:moving rod is a leg body"}

@@ -1,0 +1,73 @@
+{
+  "config": "configs\\linear_tube\\L11.toml",
+  "config_sha256": "156dfbddf35e6416bf02fd0deb92410964063220fd5279b0907a7916926af8b9",
+  "git": "332de0b",
+  "intervals": 60,
+  "thermal_model": "Adiabatic",
+  "rows": [
+    {
+      "ratio": null,
+      "jumps": 1,
+      "status": "error: inner restriction infeasible from the relaxed solution"
+    },
+    {
+      "ratio": null,
+      "jumps": 2,
+      "status": "ok",
+      "apex_bound_m": 0.2876728557877136,
+      "apex_m": 0.2876701979338507,
+      "relative_gap": 9.239239525093198e-06,
+      "rise_from_crouch_m": 0.08108721262297616,
+      "push_copper_j": 73.52608482615582,
+      "crouch_copper_j": 197.75002666010627,
+      "heat_budget_use": 0.2198488027421064,
+      "energy_budget_use": 0.0002358407232990335,
+      "voltage_use": 0.9999999928119379,
+      "current_use": 0.3773812021657262,
+      "speed_use": 0.057437456183462174,
+      "push_time_s": 0.10586250942571915,
+      "period_s": 2.260874538915009
+    },
+    {
+      "ratio": null,
+      "jumps": 3,
+      "status": "ok",
+      "apex_bound_m": 0.28770860738006515,
+      "apex_m": 0.28767019775523134,
+      "relative_gap": 0.0001335196524823689,
+      "rise_from_crouch_m": 0.08108721244435682,
+      "push_copper_j": 73.52609741543084,
+      "crouch_copper_j": 197.75002666010627,
+      "heat_budget_use": 0.4681912388109175,
+      "energy_budget_use": 0.00035387027483653005,
+      "voltage_use": 0.9999999787583412,
+      "current_use": 0.3773811652287507,
+      "speed_use": 0.057437456018578165,
+      "push_time_s": 0.1058625299216932,
+      "period_s": 2.260874558940978
+    },
+    {
+      "ratio": null,
+      "jumps": 4,
+      "status": "ok",
+      "apex_bound_m": 0.28491751104595103,
+      "apex_m": 0.28491715461755257,
+      "relative_gap": 1.250989604121741e-06,
+      "rise_from_crouch_m": 0.07833416930667805,
+      "push_copper_j": 68.3439540197053,
+      "crouch_copper_j": 197.75002666010627,
+      "heat_budget_use": 0.9999898408989542,
+      "energy_budget_use": 0.0004388542896902813,
+      "voltage_use": 0.9777003429381477,
+      "current_use": 0.3581333803225703,
+      "speed_use": 0.05470375607074166,
+      "push_time_s": 0.11830621269073946,
+      "period_s": 2.2658964256544065
+    },
+    {
+      "ratio": null,
+      "jumps": 5,
+      "status": "infeasible: relaxation infeasible at node 1: no push meets the constraints"
+    }
+  ]
+}

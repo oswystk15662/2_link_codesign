@@ -1,0 +1,39 @@
+{
+  "config": "configs\\linear_tube\\L02.toml",
+  "config_sha256": "7ffb61f49d7d064094664136fa8d9f4ded42df389daea427183d0a53aeb7e456",
+  "git": "332de0b",
+  "intervals": 60,
+  "thermal_model": "Adiabatic",
+  "rows": [
+    {
+      "ratio": null,
+      "jumps": 1,
+      "status": "infeasible: budget left for the push is not positive"
+    },
+    {
+      "ratio": null,
+      "jumps": 10,
+      "status": "infeasible: budget left for the push is not positive"
+    },
+    {
+      "ratio": null,
+      "jumps": 30,
+      "status": "infeasible: budget left for the push is not positive"
+    },
+    {
+      "ratio": null,
+      "jumps": 100,
+      "status": "infeasible: budget left for the push is not positive"
+    },
+    {
+      "ratio": null,
+      "jumps": 300,
+      "status": "infeasible: budget left for the push is not positive"
+    },
+    {
+      "ratio": null,
+      "jumps": 1000,
+      "status": "infeasible: budget left for the push is not positive"
+    }
+  ]
+}

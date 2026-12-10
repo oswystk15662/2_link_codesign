@@ -1,0 +1,73 @@
+{
+  "config": "configs\\linear_tube\\L08.toml",
+  "config_sha256": "051ecc5975983297895fe6d2c2490ce4091f50d132e313554580e2d5cc3ec3fd",
+  "git": "332de0b",
+  "intervals": 60,
+  "thermal_model": "Adiabatic",
+  "rows": [
+    {
+      "ratio": null,
+      "jumps": 1,
+      "status": "ok",
+      "apex_bound_m": 0.29765375858258486,
+      "apex_m": 0.2976491785192256,
+      "relative_gap": 1.5387455063789863e-05,
+      "rise_from_crouch_m": 0.09154274414146887,
+      "push_copper_j": 95.42213027539238,
+      "crouch_copper_j": 195.14517605152437,
+      "heat_budget_use": 0.19085776413898078,
+      "energy_budget_use": 0.0001527088657352604,
+      "voltage_use": 0.9999999421933526,
+      "current_use": 0.5781748038203981,
+      "speed_use": 0.06776461930179405,
+      "push_time_s": 0.08938011553628886,
+      "period_s": 2.270706140386085
+    },
+    {
+      "ratio": null,
+      "jumps": 2,
+      "status": "ok",
+      "apex_bound_m": 0.2976501323678528,
+      "apex_m": 0.29764917963656695,
+      "relative_gap": 3.2008530546833755e-06,
+      "rise_from_crouch_m": 0.0915427452588102,
+      "push_copper_j": 95.42219393814453,
+      "crouch_copper_j": 195.14517605152437,
+      "heat_budget_use": 0.6260899335425831,
+      "energy_budget_use": 0.0003055108866285496,
+      "voltage_use": 0.9999999639092382,
+      "current_use": 0.5781747732934007,
+      "speed_use": 0.06776462021767418,
+      "push_time_s": 0.08938017191312732,
+      "period_s": 2.2707061992763435
+    },
+    {
+      "ratio": null,
+      "jumps": 3,
+      "status": "ok",
+      "apex_bound_m": 0.262071323480362,
+      "apex_m": 0.2620710726157377,
+      "relative_gap": 9.572388962739582e-07,
+      "rise_from_crouch_m": 0.05596463823798095,
+      "push_copper_j": 36.55778555128431,
+      "crouch_copper_j": 195.14517605152437,
+      "heat_budget_use": 0.9999916553667647,
+      "energy_budget_use": 0.00017567502518964995,
+      "voltage_use": 0.6141715771025512,
+      "current_use": 0.3549258912704618,
+      "speed_use": 0.026948315819005288,
+      "push_time_s": 0.17277807574193674,
+      "period_s": 2.2348705080856854
+    },
+    {
+      "ratio": null,
+      "jumps": 4,
+      "status": "infeasible: budget left for the push is not positive"
+    },
+    {
+      "ratio": null,
+      "jumps": 5,
+      "status": "infeasible: budget left for the push is not positive"
+    }
+  ]
+}

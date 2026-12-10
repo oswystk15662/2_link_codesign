@@ -1,0 +1,39 @@
+{
+  "config": "configs\\linear_tube\\L11.toml",
+  "config_sha256": "156dfbddf35e6416bf02fd0deb92410964063220fd5279b0907a7916926af8b9",
+  "git": "332de0b",
+  "intervals": 60,
+  "thermal_model": "Adiabatic",
+  "rows": [
+    {
+      "ratio": null,
+      "jumps": 1,
+      "status": "error: inner restriction infeasible from the relaxed solution"
+    },
+    {
+      "ratio": null,
+      "jumps": 10,
+      "status": "infeasible: budget left for the push is not positive"
+    },
+    {
+      "ratio": null,
+      "jumps": 30,
+      "status": "infeasible: budget left for the push is not positive"
+    },
+    {
+      "ratio": null,
+      "jumps": 100,
+      "status": "infeasible: budget left for the push is not positive"
+    },
+    {
+      "ratio": null,
+      "jumps": 300,
+      "status": "infeasible: budget left for the push is not positive"
+    },
+    {
+      "ratio": null,
+      "jumps": 1000,
+      "status": "infeasible: budget left for the push is not positive"
+    }
+  ]
+}

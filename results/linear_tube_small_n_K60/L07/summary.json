@@ -1,0 +1,60 @@
+{
+  "config": "configs\\linear_tube\\L07.toml",
+  "config_sha256": "1b7a7665a7a9f45547241588694cbdd6dc728cfdb9e78a63f39335d6eca52f2d",
+  "git": "332de0b",
+  "intervals": 60,
+  "thermal_model": "Adiabatic",
+  "rows": [
+    {
+      "ratio": null,
+      "jumps": 1,
+      "status": "ok",
+      "apex_bound_m": 0.3016374344516396,
+      "apex_m": 0.3016361669037303,
+      "relative_gap": 4.202241138096189e-06,
+      "rise_from_crouch_m": 0.0956784573597273,
+      "push_copper_j": 107.69204187186145,
+      "crouch_copper_j": 199.63458534541854,
+      "heat_budget_use": 0.27932166498219013,
+      "energy_budget_use": 0.00017213450104705213,
+      "voltage_use": 0.9999999849408611,
+      "current_use": 0.6870346896754191,
+      "speed_use": 0.07144682328346272,
+      "push_time_s": 0.0847031732767839,
+      "period_s": 2.275368136034337
+    },
+    {
+      "ratio": null,
+      "jumps": 2,
+      "status": "ok",
+      "apex_bound_m": 0.2957142005815819,
+      "apex_m": 0.2957137374795161,
+      "relative_gap": 1.5660485363244952e-06,
+      "rise_from_crouch_m": 0.08975602793551313,
+      "push_copper_j": 92.9560996841338,
+      "crouch_copper_j": 199.63458534541854,
+      "heat_budget_use": 0.9999909100879893,
+      "energy_budget_use": 0.00029755808962308387,
+      "voltage_use": 0.976017712442038,
+      "current_use": 0.6525801436600241,
+      "speed_use": 0.0664959059106379,
+      "push_time_s": 0.1043622880485947,
+      "period_s": 2.2819060014829717
+    },
+    {
+      "ratio": null,
+      "jumps": 3,
+      "status": "infeasible: budget left for the push is not positive"
+    },
+    {
+      "ratio": null,
+      "jumps": 4,
+      "status": "infeasible: budget left for the push is not positive"
+    },
+    {
+      "ratio": null,
+      "jumps": 5,
+      "status": "infeasible: budget left for the push is not positive"
+    }
+  ]
+}

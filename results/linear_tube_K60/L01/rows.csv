@@ -1,0 +1,7 @@
+ratio,jumps,status
+,1,infeasible: crouch exceeds the motor limits
+,10,infeasible: crouch exceeds the motor limits
+,30,infeasible: crouch exceeds the motor limits
+,100,infeasible: crouch exceeds the motor limits
+,300,infeasible: crouch exceeds the motor limits
+,1000,infeasible: crouch exceeds the motor limits

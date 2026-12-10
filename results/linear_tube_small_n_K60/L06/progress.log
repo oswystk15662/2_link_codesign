@@ -1,0 +1,13 @@
+cases:   0%|          | 0/5 [00:00<?, ?case/s]C:\Users\oswys\kenkyu\2_link_codesign\two_link_jump\ocp.py:94: UserWarning: Constraint #11 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  self.main = cp.Problem(cp.Maximize(self.apex), cons)
+C:\Users\oswys\kenkyu\2_link_codesign\two_link_jump\ocp.py:95: UserWarning: Constraint #11 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  self.tighten = cp.Problem(cp.Maximize(self.weight @ b), cons)
+C:\Users\oswys\kenkyu\2_link_codesign\two_link_jump\ocp.py:96: UserWarning: Constraint #11 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  self.tighten_low = cp.Problem(cp.Minimize(self.weight @ b), cons)
+C:\Users\oswys\kenkyu\2_link_codesign\two_link_jump\ocp.py:141: UserWarning: Constraint #11 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  problem.solve(**SOLVER)
+C:\Users\oswys\kenkyu\2_link_codesign\two_link_jump\ocp.py:141: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  problem.solve(**SOLVER)
+C:\Users\oswys\kenkyu\2_link_codesign\two_link_jump\ocp.py:116: UserWarning: Constraint #11 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  self.main.solve(**SOLVER)
+cases:  20%|##        | 1/5 [00:02<00:09,  2.27s/case]cases:  40%|####      | 2/5 [00:03<00:04,  1.67s/case]cases:  60%|######    | 3/5 [00:04<00:02,  1.15s/case]cases:  80%|########  | 4/5 [00:04<00:00,  1.07case/s]cases: 100%|##########| 5/5 [00:05<00:00,  1.24case/s]cases: 100%|##########| 5/5 [00:05<00:00,  1.05s/case]

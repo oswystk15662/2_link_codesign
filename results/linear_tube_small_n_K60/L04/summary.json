@@ -1,0 +1,47 @@
+{
+  "config": "configs\\linear_tube\\L04.toml",
+  "config_sha256": "12f62d83e4145858e312dccb4f82aee0abf6c5916a1fede33a407cf4c2e31fbb",
+  "git": "332de0b",
+  "intervals": 60,
+  "thermal_model": "Adiabatic",
+  "rows": [
+    {
+      "ratio": null,
+      "jumps": 1,
+      "status": "ok",
+      "apex_bound_m": 0.25926999580408006,
+      "apex_m": 0.2592699603545197,
+      "relative_gap": 1.3672837491186592e-07,
+      "rise_from_crouch_m": 0.05372135224274807,
+      "push_copper_j": 44.51958286292621,
+      "crouch_copper_j": 250.37802827122897,
+      "heat_budget_use": 0.999998453136038,
+      "energy_budget_use": 7.083595759272351e-05,
+      "voltage_use": 0.45092036477731084,
+      "current_use": 0.6153498818280178,
+      "speed_use": 0.02494463454820539,
+      "push_time_s": 0.1843188893683426,
+      "period_s": 2.2333216670949176
+    },
+    {
+      "ratio": null,
+      "jumps": 2,
+      "status": "infeasible: budget left for the push is not positive"
+    },
+    {
+      "ratio": null,
+      "jumps": 3,
+      "status": "infeasible: budget left for the push is not positive"
+    },
+    {
+      "ratio": null,
+      "jumps": 4,
+      "status": "infeasible: budget left for the push is not positive"
+    },
+    {
+      "ratio": null,
+      "jumps": 5,
+      "status": "infeasible: budget left for the push is not positive"
+    }
+  ]
+}

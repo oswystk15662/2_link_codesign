@@ -1,0 +1,7 @@
+ratio,jumps,status
+,1,error: inner restriction infeasible from the relaxed solution
+,10,infeasible: budget left for the push is not positive
+,30,infeasible: budget left for the push is not positive
+,100,infeasible: budget left for the push is not positive
+,300,infeasible: budget left for the push is not positive
+,1000,infeasible: budget left for the push is not positive

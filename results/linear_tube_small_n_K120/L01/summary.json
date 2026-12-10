@@ -1,0 +1,34 @@
+{
+  "config": "configs\\linear_tube\\L01.toml",
+  "config_sha256": "1ca0ef7f4ea0bb4a4e10a3fc0940988ef80d2dc0779072db1204a4dafdb0ffb1",
+  "git": "332de0b",
+  "intervals": 120,
+  "thermal_model": "Adiabatic",
+  "rows": [
+    {
+      "ratio": null,
+      "jumps": 1,
+      "status": "infeasible: crouch exceeds the motor limits"
+    },
+    {
+      "ratio": null,
+      "jumps": 2,
+      "status": "infeasible: crouch exceeds the motor limits"
+    },
+    {
+      "ratio": null,
+      "jumps": 3,
+      "status": "infeasible: crouch exceeds the motor limits"
+    },
+    {
+      "ratio": null,
+      "jumps": 4,
+      "status": "infeasible: crouch exceeds the motor limits"
+    },
+    {
+      "ratio": null,
+      "jumps": 5,
+      "status": "infeasible: crouch exceeds the motor limits"
+    }
+  ]
+}

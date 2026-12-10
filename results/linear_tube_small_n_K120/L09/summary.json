@@ -1,0 +1,73 @@
+{
+  "config": "configs\\linear_tube\\L09.toml",
+  "config_sha256": "ee063d715867b664ff95644b4e236740395bd0dc09147052676f853bbc6b52b6",
+  "git": "332de0b",
+  "intervals": 120,
+  "thermal_model": "Adiabatic",
+  "rows": [
+    {
+      "ratio": null,
+      "jumps": 1,
+      "status": "ok",
+      "apex_bound_m": 0.29402804874289656,
+      "apex_m": 0.29402680991904584,
+      "relative_gap": 4.213302355201773e-06,
+      "rise_from_crouch_m": 0.08776626671600019,
+      "push_copper_j": 86.22569597031857,
+      "crouch_copper_j": 193.76579986001082,
+      "heat_budget_use": 0.1395570432091372,
+      "energy_budget_use": 0.00013811403621351342,
+      "voltage_use": 0.9999999495180532,
+      "current_use": 0.49605656289648664,
+      "speed_use": 0.0642220209968442,
+      "push_time_s": 0.09440436570384866,
+      "period_s": 2.266725444342885
+    },
+    {
+      "ratio": null,
+      "jumps": 2,
+      "status": "ok",
+      "apex_bound_m": 0.2940286791990746,
+      "apex_m": 0.2940268076464483,
+      "relative_gap": 6.3652448608381986e-06,
+      "rise_from_crouch_m": 0.08776626444340263,
+      "push_copper_j": 86.22563102501374,
+      "crouch_copper_j": 193.76579986001082,
+      "heat_budget_use": 0.4066413320858925,
+      "energy_budget_use": 0.00027631134022401243,
+      "voltage_use": 0.9999999597619113,
+      "current_use": 0.4960565161634893,
+      "speed_use": 0.06422201896703489,
+      "push_time_s": 0.09440430628743536,
+      "period_s": 2.2667253795472004
+    },
+    {
+      "ratio": null,
+      "jumps": 3,
+      "status": "ok",
+      "apex_bound_m": 0.2895522612823427,
+      "apex_m": 0.2895518921640569,
+      "relative_gap": 1.2747914821464646e-06,
+      "rise_from_crouch_m": 0.08329134896101126,
+      "push_copper_j": 76.77305140569078,
+      "crouch_copper_j": 193.76579986001082,
+      "heat_budget_use": 0.9999915500451684,
+      "energy_budget_use": 0.000369405880118561,
+      "voltage_use": 0.9703357022943455,
+      "current_use": 0.46636212983078745,
+      "speed_use": 0.06013356254528496,
+      "push_time_s": 0.11164737487908302,
+      "period_s": 2.273029025614589
+    },
+    {
+      "ratio": null,
+      "jumps": 4,
+      "status": "infeasible: relaxation infeasible at node 1: no push meets the constraints"
+    },
+    {
+      "ratio": null,
+      "jumps": 5,
+      "status": "infeasible: budget left for the push is not positive"
+    }
+  ]
+}

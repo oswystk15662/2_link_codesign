@@ -1,0 +1,7 @@
+ratio,jumps,status,apex_bound_m,apex_m,relative_gap,rise_from_crouch_m,push_copper_j,crouch_copper_j,heat_budget_use,energy_budget_use,voltage_use,current_use,speed_use,push_time_s,period_s
+,1,ok,0.28489219904706126,0.28488935205351834,9.993330822629596e-06,0.07813897103202286,69.21203206276445,202.4148802841513,0.06933523941620394,0.00011097701168811362,0.9999998612999998,0.3345472792025433,0.05418385589154087,0.11242667344053321,2.2590924738748797
+,10,infeasible: budget left for the push is not positive,,,,,,,,,,,,,
+,30,infeasible: budget left for the push is not positive,,,,,,,,,,,,,
+,100,infeasible: budget left for the push is not positive,,,,,,,,,,,,,
+,300,infeasible: budget left for the push is not positive,,,,,,,,,,,,,
+,1000,infeasible: budget left for the push is not positive,,,,,,,,,,,,,

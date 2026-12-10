@@ -1,0 +1,6 @@
+ratio,jumps,status,apex_bound_m,apex_m,relative_gap,rise_from_crouch_m,push_copper_j,crouch_copper_j,heat_budget_use,energy_budget_use,voltage_use,current_use,speed_use,push_time_s,period_s
+,1,ok,0.3039831023258997,0.30398310231926784,2.1816547287822004e-11,0.09816825275882671,119.76638543417081,208.45769993739697,0.43809274263494896,0.0001911604165303985,1.0000000002225982,0.819066626290308,0.0736835104107693,0.08173545600589609,2.277899882627027
+,2,infeasible: relaxation infeasible at node 1: no push meets the constraints,,,,,,,,,,,,,
+,3,infeasible: budget left for the push is not positive,,,,,,,,,,,,,
+,4,infeasible: budget left for the push is not positive,,,,,,,,,,,,,
+,5,infeasible: budget left for the push is not positive,,,,,,,,,,,,,
